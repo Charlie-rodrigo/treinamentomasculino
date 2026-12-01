@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAreaRouteImport } from './routes/_authenticated/area'
 import { Route as AuthenticatedAulaIdRouteImport } from './routes/_authenticated/aula.$id'
 import { Route as AuthenticatedTreinamentoIdRouteImport } from './routes/_authenticated/treinamento.$id'
@@ -29,6 +30,11 @@ const EntrarRoute = EntrarRouteImport.update({
   id: '/entrar',
   path: '/entrar',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAreaRoute = AuthenticatedAreaRouteImport.update({
   id: '/area',
@@ -50,6 +56,7 @@ const AuthenticatedTreinamentoIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/entrar': typeof EntrarRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/area': typeof AuthenticatedAreaRoute
   '/aula/$id': typeof AuthenticatedAulaIdRoute
   '/treinamento/$id': typeof AuthenticatedTreinamentoIdRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/entrar': typeof EntrarRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/area': typeof AuthenticatedAreaRoute
   '/aula/$id': typeof AuthenticatedAulaIdRoute
   '/treinamento/$id': typeof AuthenticatedTreinamentoIdRoute
@@ -66,20 +74,23 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/entrar': typeof EntrarRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/area': typeof AuthenticatedAreaRoute
   '/_authenticated/aula/$id': typeof AuthenticatedAulaIdRoute
   '/_authenticated/treinamento/$id': typeof AuthenticatedTreinamentoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/entrar' | '/area' | '/aula/$id' | '/treinamento/$id'
+  fullPaths:
+    '/' | '/entrar' | '/admin' | '/area' | '/aula/$id' | '/treinamento/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/entrar' | '/area' | '/aula/$id' | '/treinamento/$id'
+  to: '/' | '/entrar' | '/admin' | '/area' | '/aula/$id' | '/treinamento/$id'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/entrar'
+    | '/_authenticated/admin'
     | '/_authenticated/area'
     | '/_authenticated/aula/$id'
     | '/_authenticated/treinamento/$id'
@@ -114,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EntrarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/area': {
       id: '/_authenticated/area'
       path: '/area'
@@ -139,12 +157,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedAreaRoute: typeof AuthenticatedAreaRoute
   AuthenticatedAulaIdRoute: typeof AuthenticatedAulaIdRoute
   AuthenticatedTreinamentoIdRoute: typeof AuthenticatedTreinamentoIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedAreaRoute: AuthenticatedAreaRoute,
   AuthenticatedAulaIdRoute: AuthenticatedAulaIdRoute,
   AuthenticatedTreinamentoIdRoute: AuthenticatedTreinamentoIdRoute,

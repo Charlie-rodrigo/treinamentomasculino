@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Access control lives in Postgres RLS (`is_active_admin`, `can_access_training`); admin-only writes to profiles/auth go through server functions that re-check `is_active_admin`. Why: users must never self-authorize.
+- Roles are in `user_roles`, never on profiles. Why: prevents privilege escalation.
+- Video links are converted to embeds by `src/lib/video.ts`. Why: one place for Drive/YouTube/Vimeo support.
