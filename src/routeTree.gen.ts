@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as DefinirPalavraPasseRouteImport } from './routes/definir-palavra-passe'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAreaRouteImport } from './routes/_authenticated/area'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefinirPalavraPasseRoute = DefinirPalavraPasseRouteImport.update({
+  id: '/definir-palavra-passe',
+  path: '/definir-palavra-passe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntrarRoute = EntrarRouteImport.update({
@@ -55,6 +61,7 @@ const AuthenticatedTreinamentoIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/definir-palavra-passe': typeof DefinirPalavraPasseRoute
   '/entrar': typeof EntrarRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/area': typeof AuthenticatedAreaRoute
@@ -63,6 +70,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/definir-palavra-passe': typeof DefinirPalavraPasseRoute
   '/entrar': typeof EntrarRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/area': typeof AuthenticatedAreaRoute
@@ -73,6 +81,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/definir-palavra-passe': typeof DefinirPalavraPasseRoute
   '/entrar': typeof EntrarRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/area': typeof AuthenticatedAreaRoute
@@ -82,13 +91,27 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/entrar' | '/admin' | '/area' | '/aula/$id' | '/treinamento/$id'
+    | '/'
+    | '/definir-palavra-passe'
+    | '/entrar'
+    | '/admin'
+    | '/area'
+    | '/aula/$id'
+    | '/treinamento/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/entrar' | '/admin' | '/area' | '/aula/$id' | '/treinamento/$id'
+  to:
+    | '/'
+    | '/definir-palavra-passe'
+    | '/entrar'
+    | '/admin'
+    | '/area'
+    | '/aula/$id'
+    | '/treinamento/$id'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/definir-palavra-passe'
     | '/entrar'
     | '/_authenticated/admin'
     | '/_authenticated/area'
@@ -99,6 +122,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  DefinirPalavraPasseRoute: typeof DefinirPalavraPasseRoute
   EntrarRoute: typeof EntrarRoute
 }
 
@@ -116,6 +140,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/definir-palavra-passe': {
+      id: '/definir-palavra-passe'
+      path: '/definir-palavra-passe'
+      fullPath: '/definir-palavra-passe'
+      preLoaderRoute: typeof DefinirPalavraPasseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entrar': {
@@ -176,6 +207,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  DefinirPalavraPasseRoute: DefinirPalavraPasseRoute,
   EntrarRoute: EntrarRoute,
 }
 export const routeTree = rootRouteImport

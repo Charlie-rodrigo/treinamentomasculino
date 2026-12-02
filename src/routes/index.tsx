@@ -2,9 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import photo from "@/assets/rodrigo-charlie.asset.json";
 import { SiteFooter, SiteHeader } from "@/components/brand";
+import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Versão Lapidada — Seja um sem limites" }, { name: "description", content: "Treinamento exclusivo de desenvolvimento masculino, sedução, comunicação e presença por Rodrigo Charlie." }] }),
+  head: () => ({ meta: [...pageHead("Seja um sem limites", "Treinamento exclusivo de desenvolvimento masculino, sedução, comunicação e presença por Rodrigo Charlie.").meta, { property: "og:image", content: photo.url }, { name: "twitter:image", content: photo.url }] }),
   component: Index,
 });
 

@@ -33,3 +33,7 @@ use the editor.
 - Access control lives in Postgres RLS (`is_active_admin`, `can_access_training`); admin-only writes to profiles/auth go through server functions that re-check `is_active_admin`. Why: users must never self-authorize.
 - Roles are in `user_roles`, never on profiles. Why: prevents privilege escalation.
 - Video links are converted to embeds by `src/lib/video.ts`. Why: one place for Drive/YouTube/Vimeo support.
+- AuthProvider at the root owns the single identity-change listener and shared session state. Why: prevent duplicate auth queries and clear private caches on sign-out.
+- Invitation and recovery links return to a public password-setting page. Why: exchange the email link before entering protected content.
+- Owner administration is pinned to the provisioned user UUID in Postgres, never email or browser state. Why: changing or registering an email cannot grant administrator privileges.
+- Drive imports identify modules and lessons by their source IDs and only insert missing records. Why: repeat imports must preserve existing titles, order and content.

@@ -123,6 +123,7 @@ export type Database = {
       }
       modules: {
         Row: {
+          drive_folder_id: string | null
           id: string
           position: number
           title: string
@@ -130,12 +131,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          drive_folder_id?: string | null
           id?: string
           position: number
           title: string
           training_id: string
         }
         Update: {
+          drive_folder_id?: string | null
           id?: string
           position?: number
           title?: string
@@ -181,17 +184,20 @@ export type Database = {
       }
       trainings: {
         Row: {
+          category: string
           description: string
           id: string
           title: string
         }
         ComputedFields: never
         Insert: {
+          category?: string
           description?: string
           id: string
           title: string
         }
         Update: {
+          category?: string
           description?: string
           id?: string
           title?: string
@@ -231,6 +237,10 @@ export type Database = {
         Returns: boolean
       }
       is_active_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      set_member_access: {
+        Args: { _status: string; _trainings: string[]; _user_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "student"

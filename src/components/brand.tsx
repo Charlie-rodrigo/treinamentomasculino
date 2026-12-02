@@ -1,5 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/use-auth";
+import { Button } from "@/components/ui/button";
 
 export function BrandMark() {
   return (
@@ -11,6 +14,16 @@ export function BrandMark() {
 }
 
 export function SiteHeader({ signedIn, isAdmin }: { signedIn?: boolean; isAdmin?: boolean }) {
+  const auth = useAuth();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const hasSession = signedIn ?? Boolean(auth.user);
+  const owner = isAdmin ?? auth.isAdmin;
+  async function signOut() {
+    await queryClient.cancelQueries(); queryClient.clear();
+    await supabase.auth.signOut();
+    await navigate({ to: "/entrar", replace: true });
+  }
   return (
     <header className="site-header">
       <Link to="/" className="brand-lockup">
@@ -18,16 +31,16 @@ export function SiteHeader({ signedIn, isAdmin }: { signedIn?: boolean; isAdmin?
         <span className="brand text-xl">VERSÃO<br />LAPIDADA</span>
       </Link>
       <nav className="header-nav">
-        {signedIn ? (
+        {hasSession ? (
           <>
             <Link to="/area" className="desktop-nav text-muted-foreground hover:text-foreground">Os meus treinamentos</Link>
-            {isAdmin && <Link to="/admin" className="text-primary">Meu controlo</Link>}
-            <button className="cursor-pointer text-muted-foreground hover:text-foreground" onClick={() => supabase.auth.signOut().then(() => (window.location.href = "/"))}>Sair</button>
+            {owner && <Link to="/admin" className="text-primary">Meu controlo</Link>}
+            <Button variant="ghost" size="sm" onClick={signOut}>Sair</Button>
           </>
         ) : (
           <>
             <span className="desktop-nav text-muted-foreground">Por Rodrigo Charlie</span>
-            <Link to="/entrar" className="rounded border border-primary px-5 py-3 text-primary transition-colors hover:bg-primary hover:text-primary-foreground">Área de membros</Link>
+            <Button asChild variant="outline"><Link to="/entrar">Área de membros</Link></Button>
           </>
         )}
       </nav>

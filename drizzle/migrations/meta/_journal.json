@@ -15,6 +15,20 @@
       "when": 1796134527169,
       "tag": "0001_admin_bootstrap_and_seduction_module",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796207218110,
+      "tag": "0002_exclusive_owner_pending_access_and_product_sections",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796207286415,
+      "tag": "0003_atomic_member_access",
+      "breakpoints": true
     }
   ]
 }

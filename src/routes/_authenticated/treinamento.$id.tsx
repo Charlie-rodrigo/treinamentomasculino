@@ -2,8 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { PlayCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { pageHead } from "@/lib/page-head";
 
-export const Route = createFileRoute("/_authenticated/treinamento/$id")({ component: Training });
+export const Route = createFileRoute("/_authenticated/treinamento/$id")({ head: ({ params }) => pageHead(params.id === "seducao" ? "Sedução & Conquista" : params.id === "mentoria" ? "Mentoria" : "Desenvolvimento Masculino", "Módulos e aulas do teu produto autorizado, por Rodrigo Charlie."), component: Training });
 
 function Training() {
   const { id } = Route.useParams();
@@ -22,7 +23,7 @@ function Training() {
       {data.modules.map((m, i) => {
         const lessons = [...m.lessons].sort((a, b) => a.position - b.position);
         return <section key={m.id} className="mt-12"><p className="eyebrow">Módulo 0{i + 1}</p><h2 className="brand mt-2 text-3xl">{m.title}</h2>
-          <div className="mt-4">{lessons.length ? lessons.map((l) => <Link key={l.id} to="/aula/$id" params={{ id: l.id }} className="lesson-row group"><span className="lesson-number">{String(l.position).padStart(2, "0")}</span><span className="min-w-0 flex-1"><strong className="block truncate font-medium">{l.title}</strong>{l.description && <span className="block truncate text-xs text-muted-foreground">{l.description}</span>}</span><PlayCircle className="shrink-0 text-primary" /></Link>) : <p className="py-5 text-sm text-muted-foreground">As aulas deste módulo estão em preparação.</p>}</div></section>;
+          <div className="mt-4">{lessons.length ? lessons.map((l) => <Link key={l.id} to="/aula/$id" params={{ id: l.id }} className="lesson-row group"><span className="lesson-number">{String(l.position).padStart(2, "0")}</span><span className="min-w-0 flex-1"><strong className="block break-words font-medium">{l.title || `Espaço de aula ${l.position}`}</strong>{l.description && <span className="block text-xs text-muted-foreground">{l.description}</span>}{!l.published && <span className="text-xs text-muted-foreground">Rascunho · apenas proprietário</span>}</span><PlayCircle className="shrink-0 text-primary" /></Link>) : <p className="py-5 text-sm text-muted-foreground">As aulas deste módulo estão em preparação.</p>}</div></section>;
       })}
     </main>
   );
