@@ -18,7 +18,7 @@ function Area() {
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         {data.map((t) => <Link key={t.id} to="/treinamento/$id" params={{ id: t.id }} className="training-card">
           {t.id === "seducao" && <img className="training-card-photo" src={photo.url} alt="Rodrigo Charlie — Método Charlie" loading="lazy" />}
-          <div><p className="eyebrow">{t.category === "mentorship" ? "Mentoria exclusiva" : t.category === "training" ? "Novo treinamento · Versão Lapidada" : "Curso completo"}</p><h3>{t.id === "seducao" ? "MÉTODO CHARLIE" : t.title}</h3>{t.id === "seducao" ? <p className="text-xs tracking-wide text-muted-foreground">Sedução Conquista</p> : null}<p>{t.description}</p></div><span className="text-xs text-primary">Abrir {t.category === "mentorship" ? "mentoria" : "treinamento"} →</span></Link>)}
+          <div><p className="eyebrow">{t.category === "mentorship" ? "Mentoria exclusiva" : t.category === "training" ? "Novo treinamento · Versão Lapidada" : "Curso completo"}</p><h3>{t.id === "seducao" ? "MÉTODO CHARLIE" : t.title}</h3>{t.id === "seducao" ? <p className="training-card-subtitle">Sedução &amp; Conquista</p> : null}<p className={t.id === "seducao" ? "training-card-description" : ""}>{t.id === "seducao" ? "Atrair, conquistar, conectar-se, apaixonar, seduzir e criar uma ligação que fica na memória." : t.description}</p></div><span className="text-xs text-primary">Abrir {t.category === "mentorship" ? "mentoria" : "treinamento"} →</span></Link>)}
       </div>
       {!isLoading && data.length === 0 && <p className="mt-10 text-sm text-muted-foreground">Ainda não tens treinamentos autorizados.</p>}
     </main>
