@@ -51,7 +51,7 @@ export function SiteHeader({ signedIn, isAdmin }: { signedIn?: boolean; isAdmin?
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <span className="brand text-sm text-foreground">A TUA PRÓXIMA VERSÃO NÃO SE ESPERA. CONSTRÓI-SE.</span>
+      <span className="brand text-sm text-foreground">ATUALIZA A TUA MELHOR VERSÃO.</span>
       <span>© 2026 Versão Lapidada · Treinamento criado por Rodrigo Charlie</span>
     </footer>
   );
