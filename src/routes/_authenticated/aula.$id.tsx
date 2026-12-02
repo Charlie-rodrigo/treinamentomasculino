@@ -15,8 +15,8 @@ function Lesson() {
   return (
     <main className="page-container max-w-5xl">
       <Link to="/treinamento/$id" params={{ id: data.modules?.training_id ?? "" }} className="text-xs text-muted-foreground">← {data.modules?.title}</Link>
-      <div className="mt-6">{embed ? <iframe className="video-player" src={embed} title={data.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /> : <div className="video-player grid place-items-center text-sm text-muted-foreground">Vídeo em preparação.</div>}</div>
-      <p className="eyebrow mt-8">Aula {String(data.position).padStart(2, "0")}</p>
+      <div className="video-frame mt-4">{embed ? <iframe src={embed} title={data.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen loading="eager" /> : <div className="grid h-full place-items-center text-sm text-muted-foreground">Vídeo em preparação.</div>}</div>
+      <p className="eyebrow mt-6">Aula {String(data.position).padStart(2, "0")}</p>
       <h1 className="page-title mt-3 break-words">{data.title || `Espaço de aula ${data.position}`}</h1>
       {data.description && <p className="mt-5 max-w-2xl whitespace-pre-line text-sm leading-7 text-muted-foreground">{data.description}</p>}
     </main>
