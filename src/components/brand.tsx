@@ -52,7 +52,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <span className="brand text-sm text-foreground">ATUALIZA A TUA MELHOR VERSÃO.</span>
-      <span>© 2026 Versão Lapidada · Treinamento criado por Rodrigo Charlie</span>
+      <span>© 2027 Versão Lapidada · Treinamento criado por Rodrigo Charlie</span>
     </footer>
   );
 }
