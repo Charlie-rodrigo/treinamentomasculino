@@ -5,7 +5,7 @@ import photo from "@/assets/rodrigo-charlie.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { pageHead } from "@/lib/page-head";
 
-export const Route = createFileRoute("/_authenticated/treinamento/$id")({ head: ({ params }) => pageHead(params.id === "seducao" ? "Método Charme" : params.id === "mentoria" ? "Mentoria" : "Desenvolvimento Masculino", "Módulos e aulas do teu produto autorizado, por Rodrigo Charlie."), component: Training });
+export const Route = createFileRoute("/_authenticated/treinamento/$id")({ head: ({ params }) => pageHead(params.id === "seducao" ? "Método Charlie" : params.id === "mentoria" ? "Mentoria" : "Desenvolvimento Masculino", "Módulos e aulas do teu produto autorizado, por Rodrigo Charlie."), component: Training });
 
 function Training() {
   const { id } = Route.useParams();
@@ -16,13 +16,13 @@ function Training() {
   } });
   if (isLoading) return <main className="page-container" />;
   if (!data?.training) return <main className="page-container"><h1 className="page-title">Treinamento não autorizado</h1></main>;
-  const isCharme = id === "seducao";
+  const isCharlie = id === "seducao";
   return (
     <main className="page-container">
       <Link to="/area" className="text-xs text-muted-foreground">← Os meus treinamentos</Link>
-      {isCharme && <img className="mt-6 mb-6 aspect-[16/9] w-full rounded-lg object-cover object-top" src={photo.url} alt="Rodrigo Charlie — Método Charme" />}
-      <h1 className="page-title mt-6">{isCharme ? "MÉTODO CHARME" : data.training.title}</h1>
-      <p className="mt-3 text-sm text-muted-foreground">{isCharme ? "Sedução Conquista" : data.training.description}</p>
+      {isCharlie && <img className="mt-6 mb-6 aspect-[16/9] w-full rounded-lg object-cover object-top" src={photo.url} alt="Rodrigo Charlie — Método Charlie" />}
+      <h1 className="page-title mt-6">{isCharlie ? "MÉTODO CHARLIE" : data.training.title}</h1>
+      <p className="mt-3 text-sm text-muted-foreground">{isCharlie ? "Sedução Conquista" : data.training.description}</p>
       {data.modules.map((m, i) => {
         const lessons = [...m.lessons].sort((a, b) => a.position - b.position);
         return <section key={m.id} className="mt-12"><p className="eyebrow">Módulo 0{i + 1}</p><h2 className="brand mt-2 text-3xl">{m.title}</h2>
