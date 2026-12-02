@@ -24,7 +24,7 @@ function Index() {
             <Link to="/entrar" className="mt-8 inline-flex items-center gap-4 rounded bg-primary px-6 py-4 text-xs font-bold text-primary-foreground transition-transform hover:translate-x-1">ENTRAR NO TREINAMENTO <ArrowRight size={16} /></Link>
           </div>
           <div className="hero-signature"><span className="eyebrow">Criador e mentor</span><strong>RODRIGO CHARLIE</strong></div>
-          <p className="hero-caption">NÃO NASCE PRONTO. TORNA-SE.</p>
+          <p className="hero-caption">ATUALIZE A MELHOR VERSÃO DE SI MESMO.</p>
         </section>
         <section className="training-section">
           <div className="mb-8 flex items-end justify-between gap-6"><div><p className="eyebrow">O treinamento</p><h2 className="page-title mt-3">Duas áreas.<br />Uma nova versão.</h2></div><p className="hidden max-w-xs text-sm leading-7 text-muted-foreground sm:block">Acesso privado e autorizado para cada membro.</p></div>
