@@ -24,6 +24,7 @@ function Admin() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [testAccount, setTestAccount] = useState<{ email: string; password: string } | null>(null);
   const [success, setSuccess] = useState("");
+  const [createdCredentials, setCreatedCredentials] = useState<{ email: string; password: string } | null>(null);
   const list = useServerFn(listMembers), create = useServerFn(createMember), update = useServerFn(updateMemberAccess), remove = useServerFn(removeMember);
   const createTest = useServerFn(createTestStudent);
   const products = useQuery({ queryKey: ["admin-products"], enabled: isAdmin, queryFn: async () => {
@@ -65,7 +66,9 @@ function Admin() {
 
   function addMember(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); const f = new FormData(e.currentTarget); const form = e.currentTarget;
-    createM.mutate({ data: { name: String(f.get("name")), email: String(f.get("email")), whatsapp: String(f.get("whatsapp")), password: String(f.get("password")), trainings: f.getAll("trainings").map(String) } }, { onSuccess: () => form.reset() });
+    const credentials = { email: String(f.get("email")).trim(), password: String(f.get("password")) };
+    setCreatedCredentials(null);
+    createM.mutate({ data: { name: String(f.get("name")), email: credentials.email, whatsapp: String(f.get("whatsapp")), password: credentials.password, trainings: f.getAll("trainings").map(String) } }, { onSuccess: () => { setCreatedCredentials(credentials); setSuccess("Membro criado e acesso activado. Entrega-lhe estas credenciais."); form.reset(); } });
   }
   return (
     <main className="page-container">
@@ -81,8 +84,10 @@ function Admin() {
         <form onSubmit={addMember} className="mt-5 grid gap-4 md:grid-cols-4">
           <label className="field">Nome<input name="name" required minLength={2} /></label><label className="field">E-mail<input name="email" type="email" required /></label><label className="field">WhatsApp<input name="whatsapp" type="tel" /></label><label className="field">Palavra-passe inicial<input name="password" type="password" minLength={8} required /></label>
           {(products.data ?? []).map((t) => <label key={t.id} className="flex items-center gap-2 text-sm"><input type="checkbox" name="trainings" value={t.id} />{t.title}</label>)}
-          <Button disabled={createM.isPending} className="md:col-start-4">Adicionar membro</Button>
-        </form></section>
+          <Button disabled={createM.isPending} className="md:col-start-4">{createM.isPending ? "A criar acesso…" : "Criar acesso do membro"}</Button>
+        </form>
+        {createdCredentials && <div className="mt-5 max-w-2xl border border-primary/40 bg-surface p-5"><p className="eyebrow">Acesso criado · Entregar ao membro</p><p className="mt-3 text-sm text-muted-foreground">E-mail de entrada</p><p className="font-medium">{createdCredentials.email}</p><p className="mt-3 text-sm text-muted-foreground">Palavra-passe inicial</p><p className="font-medium break-all">{createdCredentials.password}</p><Button className="mt-4" variant="outline" onClick={() => navigator.clipboard.writeText(`E-mail: ${createdCredentials.email}\nPalavra-passe: ${createdCredentials.password}`)}>Copiar credenciais</Button></div>}
+        </section>
       <section className="mt-12"><div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><h2 className="brand text-3xl">Alunos</h2><select className="search-field sm:max-w-44" aria-label="Filtrar por estado" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="all">Todos os estados</option>{Object.entries(labels).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select><input className="search-field sm:max-w-sm" aria-label="Pesquisar membros" placeholder="Pesquisar por nome ou e-mail" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
         {members.isLoading && <p className="mt-5 text-sm text-muted-foreground">A carregar membros…</p>}
         <div className="mt-5 overflow-x-auto"><table className="member-table min-w-[1000px]"><thead><tr><th>Membro</th><th>WhatsApp</th><th>Registo</th><th>Última entrada</th><th>Estado</th><th>Acesso</th><th></th></tr></thead><tbody>

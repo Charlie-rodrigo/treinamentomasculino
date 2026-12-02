@@ -1,1 +1,4 @@
 project_id = "jjnbcvnpmogbthbleqgf"
+
+[auth]
+enable_signup = false

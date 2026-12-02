@@ -12,7 +12,7 @@ export const Route = createFileRoute("/entrar")({
 
 function SignIn() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"login" | "signup" | "reset">("login");
+  const [mode, setMode] = useState<"login" | "reset">("login");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => { supabase.auth.getUser().then(async ({ data }) => {
@@ -34,9 +34,6 @@ function SignIn() {
         const { data: admin } = await supabase.rpc("is_active_admin");
         navigate({ to: admin ? "/admin" : "/area" });
       }
-    } else {
-      const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/entrar", data: { name: String(f.get("name")).trim(), whatsapp: String(f.get("whatsapp")).trim() } } });
-      setMessage(error ? "Não foi possível criar a conta. Verifica os dados." : "Confirma o teu e-mail. Depois, o acesso será liberado pelo administrador.");
     }
     setBusy(false);
   }
@@ -45,17 +42,17 @@ function SignIn() {
     <div className="min-h-screen"><SiteHeader />
       <main className="page-container"><div className="auth-panel">
         <p className="eyebrow">Área privada</p>
-        <h1 className="page-title mt-3">{mode === "login" ? "Entrar no treinamento" : mode === "reset" ? "Recuperar acesso" : "Pedir acesso"}</h1>
+        <h1 className="page-title mt-3">{mode === "login" ? "Entrar no treinamento" : "Recuperar acesso"}</h1>
         <form onSubmit={submit} className="mt-8 flex flex-col gap-5">
-          {mode === "signup" && <><label className="field">Nome<input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label><label className="field">WhatsApp<input name="whatsapp" required maxLength={30} type="tel" autoComplete="tel" /></label></>}
           <label className="field">E-mail<input name="email" required type="email" autoComplete="email" /></label>
-          {mode !== "reset" && <label className="field">Palavra-passe<input name="password" required type="password" minLength={8} maxLength={72} autoComplete={mode === "login" ? "current-password" : "new-password"} /></label>}
+          {mode !== "reset" && <label className="field">Palavra-passe<input name="password" required type="password" minLength={8} maxLength={72} autoComplete="current-password" /></label>}
           {message && <p role="status" className="text-sm text-primary">{message}</p>}
-          <Button disabled={busy} size="lg" className="h-12">{mode === "login" ? "Entrar" : mode === "reset" ? "Enviar link seguro" : "Criar conta"}</Button>
+          <Button disabled={busy} size="lg" className="h-12">{mode === "login" ? "Entrar" : "Enviar link seguro"}</Button>
         </form>
         <div className="mt-5 flex flex-col items-start gap-2">
           {mode === "login" && <Button variant="link" className="h-auto whitespace-normal p-0 text-left" onClick={() => { setMode("reset"); setMessage(""); }}>Definir ou recuperar palavra-passe</Button>}
-          <Button variant="link" className="h-auto whitespace-normal p-0 text-left text-muted-foreground" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setMessage(""); }}>{mode === "login" ? "Ainda não tens conta? Pedir acesso" : "Já tens conta? Entrar"}</Button>
+          {mode === "login" && <p className="text-sm text-muted-foreground">O acesso é criado exclusivamente pelo administrador. Solicita-lhe as tuas credenciais de entrada.</p>}
+          {mode === "reset" && <Button variant="link" className="h-auto whitespace-normal p-0 text-left text-muted-foreground" onClick={() => { setMode("login"); setMessage(""); }}>Voltar ao início de sessão</Button>}
         </div>
       </div></main>
     </div>
