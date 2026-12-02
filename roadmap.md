@@ -1,8 +1,7 @@
 # VERSÃO LAPIDADA
-- [ ] Página inicial cinematográfica com a fotografia enviada.
-- [ ] Autenticação por e-mail e palavra-passe e perfis com nome, e-mail e WhatsApp.
-- [ ] Treinamentos privados, dois módulos e 17 espaços sem conteúdos inventados.
-- [ ] Painel real de membros, autorização e edição de aulas.
-- [ ] Integração da pasta Google Drive (aguarda ligação autorizada).
-- [ ] Administrador principal (aguarda e-mail e criação da conta).
-- [ ] Verificação de acessos, edição e telemóvel.
+- [ ] Disponibilizar e verificar o acesso exclusivo do proprietário e definição segura de palavra-passe.
+- [ ] Verificar gestão real de membros, estados e último acesso.
+- [ ] Separar curso actual, mentoria e novo treinamento, preservando conteúdos.
+- [ ] Verificar e integrar a pasta Google Drive autorizada.
+- [ ] Disponibilizar conta de aluno de teste e verificar permissões, navegação e telemóvel.
+- [ ] Entregar relatório simples com acesso, estado das aulas e limitações.
