@@ -37,3 +37,4 @@ use the editor.
 - Invitation and recovery links return to a public password-setting page. Why: exchange the email link before entering protected content.
 - Owner administration is pinned to the provisioned user UUID in Postgres, never email or browser state. Why: changing or registering an email cannot grant administrator privileges.
 - Drive imports identify modules and lessons by their source IDs and only insert missing records. Why: repeat imports must preserve existing titles, order and content.
+- Course introductions use lesson position zero in an existing module and are displayed before the module list. Why: preserve normal lesson permissions without creating an extra module.

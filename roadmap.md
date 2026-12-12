@@ -6,4 +6,7 @@
 - [ ] Disponibilizar conta de aluno de teste e verificar permissões, navegação e telemóvel.
 - [ ] Entregar relatório simples com acesso, estado das aulas e limitações.
 - [x] Reduzir distrações externas no leitor YouTube, mantendo reprodução e pausa.
-- [ ] Organizar as 18 aulas de Desenvolvimento Masculino quando chegarem os links e a clarificação dos módulos.
+- [x] Integrar e verificar as oito aulas identificadas nos módulos 1 e 2 existentes, preservando IDs e descrições.
+- [x] Colocar a introdução antes dos módulos, sem criar um módulo adicional.
+- [ ] Confirmar reprodução contínua e pausa dos nove vídeos integrados — leitor da introdução carregou, mas o teste de reprodução não concluiu.
+- [ ] Manter apenas NOVA VERSÃO e MÓDULO LAPIDADO; distribuir os outros nove vídeos — aguarda destino das aulas originalmente numeradas em módulos 3 e 4 e esclarecimento das divergências de título e numeração.
